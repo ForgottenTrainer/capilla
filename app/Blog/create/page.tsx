@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Navbar } from "@/app/components/Navbar";
 import Swal from "sweetalert2";
 import Link from "next/link";
+import { ArrowBigLeft } from "lucide-react";
 
 const url = process.env.NEXT_PUBLIC_DATABASE_URL;
 
@@ -187,7 +188,16 @@ export default function CreatePost() {
       <Navbar />
       <div className="px-5 lg:px-10 py-5 grid grid-cols-1 lg:grid-cols-3 gap-2">
         <div className="max-w-3xl p-5 bg-white shadow-lg rounded-lg">
-          <h1 className="text-3xl font-bold text-indigo-600 mb-5">Crear Post</h1>
+          <Link href={'/dashboard/main'} className="bg-blue-100 inline-flex text-blue-600 rounded-md p-2">
+            <span className="mr-3">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18" />
+              </svg>
+            </span>
+            Regresar al Panel de Control
+          </Link>
+
+          <h1 className="text-3xl font-bold text-indigo-600 my-5">Crear Post</h1>
 
           {error && <p className="text-red-500">{error}</p>}
 

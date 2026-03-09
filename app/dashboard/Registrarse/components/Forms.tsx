@@ -11,10 +11,32 @@ export const Forms = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [passwordConfirm, setPasswordConfirm] = useState<string>("");
+  const [roles, setRoles] = useState<any[]>([])
+  const [roleId, setRoleId] = useState<string>("")
   const router = useRouter();
   const url = process.env.NEXT_PUBLIC_DATABASE_URL;
+  
+  const getRoles = async () => {
+    const token = localStorage.getItem('token')
 
-  // 📌 Manejo del formulario con tipado explícito
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_DATABASE_URL}/api/roles`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+      }
+    )
+
+    if (!res.ok) {
+      throw new Error('No se pudieron cargar los roles')
+    }
+
+    const data = await res.json()
+    setRoles(data) 
+  }
+
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -28,7 +50,7 @@ export const Forms = () => {
     }
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_DATABASE_URL}/api/users`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_DATABASE_URL}/api/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -39,6 +61,7 @@ export const Forms = () => {
           email,
           password,
           password_confirmation: passwordConfirm,
+          role_id: roleId,
         }),
       });
 
@@ -58,6 +81,7 @@ export const Forms = () => {
       setEmail("");
       setPassword("");
       setPasswordConfirm("");
+      
 
       router.push("/Blog/create");
     } catch (err) {
@@ -89,7 +113,7 @@ export const Forms = () => {
         showSessionExpired();
         return;
       }
-  
+      getRoles()
       fetch(`${url}/api/user`, {
         method: "GET",
         headers: {
@@ -108,7 +132,7 @@ export const Forms = () => {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Registrarse</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Registrar Usuario</h2>
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
@@ -120,7 +144,26 @@ export const Forms = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">Correo</label>
             <input type="email" className="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Role
+            </label>
 
+            <select
+              value={roleId}
+              onChange={(e) => setRoleId(e.target.value)}
+              required
+              className="py-3 px-4 pe-9 block w-full border border-gray-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-indigo-500"
+            >
+              <option value="">Selecciona un rol</option>
+
+              {roles.map((role) => (
+                <option key={role.id} value={role.id}>
+                  {role.name}
+                </option>
+              ))}
+            </select>
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
             <input type="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
@@ -129,12 +172,6 @@ export const Forms = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Confirmar Contraseña</label>
             <input type="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="••••••••" value={passwordConfirm} onChange={(e) => setPasswordConfirm(e.target.value)} required />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <Link href="/" className="p-2 flex gap-2 rounded-md text-pink-400 transition-all">
-              <ArrowBigLeft /> Regresar
-            </Link>
           </div>
 
           <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors">

@@ -16,6 +16,7 @@ export default function Login() {
   useEffect(() => {
     // Verificar si el usuario ya está autenticado al cargar la página
     const token = localStorage.getItem('token');
+    console.log(token)
     if (token) {
       validateSession(token);
     }
@@ -76,7 +77,7 @@ export default function Login() {
       setUser(userData);
       console.log('Usuario autenticado:', userData);
     } catch (err: any) {
-      console.error('Error de sesión:', err.message);
+      console.error('Error de sesión:', err);
       setError('Tu sesión ha expirado. Inicia sesión nuevamente.');
       localStorage.removeItem('token');
     }

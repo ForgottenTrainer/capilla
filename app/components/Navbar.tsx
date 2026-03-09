@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import logo from './../../public/logo.png'
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
@@ -85,7 +86,7 @@ export const Navbar = () => {
         >
           <Image
             className="w-[5em] mx-auto h-auto object-contain"
-            src="/logo.png"
+            src={logo}
             alt="Divino Niño"
             width={1000} height={1000}
           />
